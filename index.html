@@ -34,7 +34,7 @@ textarea{min-height:80px;resize:vertical}
 .ro .rt input{text-align:center}
 .lk{display:inline-block;margin:6px 10px;color:var(--mut);font-size:13px;background:none;border:0;text-decoration:underline}
 .tg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--dark);color:var(--on-dark);padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}.tg.on{opacity:1}
-</style>
+[17/12/2026 19:52] Pinnaak Gaming YT: </style>
 </head>
 <body>
 <div class="w" id="app"></div>
@@ -57,51 +57,4 @@ function unlocked(){var n=1;while(n<30&&full(n))n++;return n}
 function day(n){return st.days[n]||(st.days[n]={m:0,e:0,n:0,sleep:0,calm:0,feel:""})}
 function full(n){var d=st.days[n];return d&&d.m&&d.e&&d.n}
 function toast(t){var e=document.getElementById("tg");e.textContent=t;e.className="tg on";setTimeout(function(){e.className="tg"},2200)}
-var STAR='<svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5L9 8.9z" fill="FILL" stroke="#b8860b" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-var CHK='<svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function stars(k,v){var h='<div class="stars" data-k="'+k+'">';for(var i=1;i<=5;i++)h+='<button data-v="'+i+'" aria-label="'+i+' of 5">'+STAR.replace("FILL",i<=v?"#b8860b":"none")+'</button>';return h+"</div>"}
-function render(){
- var U=unlocked(),d=day(sel),done=0,chants=0,cs=0,cc=0,streak=0,run=0;
- for(var i=1;i<=30;i++){var x=st.days[i];if(x){chants+=x.m*11+x.e*108+x.n*21;if(x.calm){cs+=x.calm;cc++}}
-  if(full(i)){done++;run++;streak=run}else run=0}
- var pct=Math.round(done/30*100),nm=NAMES[sel-1];
- var h='<div class="c"><div class="brand">KEMP EYE</div><h1>Inner String Tuning</h1><div class="mut">Day '+Math.min(U,30)+' of 30 \u00b7 '+pct+'% Complete</div></div>';
- h+='<div class="bar"><i style="width:'+pct+'%"></i></div>';
- h+='<div class="st"><div style="background:var(--a)"><small>Streak</small><b>'+streak+' Days</b></div><div style="background:var(--b)"><small>Total chants</small><b>'+chants+'</b></div><div style="background:var(--c)"><small>Calm score</small><b>'+(cc?(cs/cc).toFixed(1):"-")+' / 5</b></div></div>';
- h+='<div class="c sm mut">Mantra: Om Shreem Hreem Shreem Mahalakshmyai Namah</div>';
- h+='<div style="display:flex;gap:8px;margin-top:12px"><input id="nm" placeholder="Name" value="'+(st.name||"").replace(/"/g,"&quot;")+'"></div>';
- h+='<h3>'+(sel==U?"Today":"Day")+' \u00b7 Day '+sel+' \u00b7 '+nm[1]+'</h3><div class="sm mut" style="margin:-2px 0 10px">Tap START to hear and feel today\u2019s sound. Headphones help. It marks DONE when the time ends.</div>';
- S.forEach(function(s){var on=d[s[0]];h+='<div class="s'+(on?" on":"")+'"><div class="dot">'+(on?CHK:"")+'</div><div class="t"><b>'+s[1]+'</b><div>'+s[3]+'</div></div><div class="r">'+s[2]+'<br><button class="go" data-s="'+s[0]+'">'+(on?"DONE":(P&&P.k==s[0]&&P.day==sel?(P.paused?"RESUME ":"PAUSE ")+left():"START"))+'</button></div></div>'});
- h+='<h3>Rate Today</h3><div class="rt"><div>Sleep Quality'+stars("sleep",d.sleep)+'</div><div>Calm Level'+stars("calm",d.calm)+'</div></div>';
- h+='<h3>How did you feel?</h3><textarea id="fe" placeholder="Today my mind felt lighter...">'+(d.feel||"")+'</textarea>';
- h+='<h3>This Journey</h3>';
- var n=1;TITLES.forEach(function(w,i){h+='<div class="wk">WEEK '+(i+1)+' - '+w[0]+'</div><div class="g">';w[1].forEach(function(){var c="d";if(n>U)c+=" l";else if(full(n))c+=" f";if(n==sel)c+=" sel";h+='<button class="'+c+'" data-d="'+n+'" title="'+NAMES[n-1][1]+'">'+n+'</button>';n++});h+="</div>"});
- h+='<button class="sv" id="sv">SAVE TODAY \u2713 '+(sel<30?(full(sel)?"Day "+(sel+1)+" Unlocked":"Finish all 3 to unlock Day "+(sel+1)):"Finish Your Journey")+'</button>';
- h+='<h3>My Result</h3><div class="ro"><div class="sm mut">Before</div><div class="rt"><div><label>Sleep /5</label><input type="number" min="1" max="5" id="bs" value="'+(st.before.sleep||"")+'"></div><div><label>Calm /5</label><input type="number" min="1" max="5" id="bc" value="'+(st.before.calm||"")+'"></div></div><div class="sm mut" style="margin-top:12px">After 30 Days</div><div class="rt"><div><label>Sleep /5</label><input type="number" min="1" max="5" id="as" value="'+(st.after.sleep||"")+'"></div><div><label>Calm /5</label><input type="number" min="1" max="5" id="ac" value="'+(st.after.calm||"")+'"></div></div><label>One change I noticed</label><textarea id="ch">'+(st.change||"")+'</textarea></div>';
- h+='<p class="c mut" style="margin-top:22px">Listen. Feel. Align. Resonate. Expand.</p><p class="c sm mut">The Tuning of an Internal String \u00b7 KEMP EYE<br>General wellness practice, not medical advice.<br><br>@2026 KEMP WISDOM PUBLICATIONS All Rights Reserved</p>';
- h+='<div class="c"><button class="lk" id="fr">Start fresh</button></div>';
- document.getElementById("app").innerHTML=h}
-function grab(){var g=function(i){var e=document.getElementById(i);return e?e.value:""};var d=day(sel);
- if(document.getElementById("fe")){d.feel=g("fe");st.name=g("nm");st.start=g("sd")||st.start;st.before={sleep:+g("bs")||0,calm:+g("bc")||0};st.after={sleep:+g("as")||0,calm:+g("ac")||0};st.change=g("ch")}}
-document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
- if(t.dataset.s){grab();var k=t.dataset.s,d=day(sel);if(d[k]){d[k]=0;save();render();return}if(P&&P.k==k&&P.day==sel){if(P.paused){P.end=Date.now()+P.rem;P.paused=0;try{AUD&&AUD.play()}catch(e){}}else{P.rem=P.end-Date.now();P.paused=1;try{AUD&&AUD.pause()}catch(e){}}render();return}startSound(k);render();return}
- if(t.closest(".stars")){grab();day(sel)[t.closest(".stars").dataset.k]=+t.dataset.v;save();render();return}
- if(t.dataset.d){var n=+t.dataset.d;if(n>unlocked()){toast("Finish Day "+unlocked()+" first");return}grab();save();sel=n;render();window.scrollTo(0,0);return}
- if(t.id=="sv"){grab();var d=day(sel);d.saved=1;save();var msg=sel<30?(full(sel)?"Saved. Day "+(sel+1)+" unlocked":"Saved. Finish all 3 sessions to unlock Day "+(sel+1)):"Saved. Jai Mahalakshmi";if(full(sel)&&sel<30)sel++;render();window.scrollTo(0,0);toast(msg);return}
- if(t.id=="fr"){if(!t.dataset.ok){t.dataset.ok="1";toast("Tap Start fresh again to confirm");setTimeout(function(){delete t.dataset.ok},3000);return}delete t.dataset.ok;stopSound();st=fresh();sel=1;save();render();window.scrollTo(0,0);toast("Started fresh from Day 1");return}
- });
-document.addEventListener("change",function(e){if(e.target.id=="sd"||e.target.id=="nm"||e.target.id=="bs"||e.target.id=="bc"||e.target.id=="as"||e.target.id=="ac"||e.target.id=="ch"||e.target.id=="fe"){grab();save();if(e.target.id=="sd"){sel=Math.min(sel,unlocked());render()}}});
-var AUDIO_DATA={a1:"morning.mp3",a2:"night.mp3",a3:"evening.mp3"};
-var AUD=null,P=null,TM;
-function left(){var r=Math.max(0,Math.round((P.paused?P.rem:P.end-Date.now())/1000));return Math.floor(r/60)+":"+("0"+r%60).slice(-2)}
-function stopSound(){if(!P)return;var w=P.wl;try{if(AUD){AUD.pause();AUD.currentTime=0}}catch(e){}clearInterval(TM);try{w&&w.release()}catch(e){}P=null}
-function startSound(k){stopSound();var s=S.filter(function(x){return x[0]==k})[0];
- try{if(!AUD)AUD=new Audio();AUD.src=AUDIO_DATA[s[5]];AUD.loop=true;AUD.currentTime=0;var pr=AUD.play();if(pr&&pr.catch)pr.catch(function(){toast("Tap again to allow audio playback")})}catch(e){toast("Sound is not available in this browser");return}
- P={k:k,day:sel,end:Date.now()+s[6]*1000};
- try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(function(w){if(P)P.wl=w;else w.release()}).catch(function(){})}catch(e){}
- TM=setInterval(function(){if(!P||P.paused)return;if(Date.now()>=P.end){var kk=P.k,dd=P.day;stopSound();day(dd)[kk]=1;save();render();toast("Session complete. Jai Mahalakshmi");return}
-  var b=document.querySelector('button[data-s="'+P.k+'"]');if(b&&P.day==sel)b.textContent="PAUSE "+left()},1000)}
-st=load();sel=unlocked();render();
-</script>
-</body>
-</html>
+var STAR='<svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18
